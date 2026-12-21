@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#2a2523"/>
+      <stop offset="100%" stop-color="#141312"/>
+    </radialGradient>
+    <radialGradient id="clay" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#f7b49b"/>
+      <stop offset="38%" stop-color="#e07a5f"/>
+      <stop offset="78%" stop-color="#8b4238"/>
+      <stop offset="100%" stop-color="#3f1e24"/>
+    </radialGradient>
+    <radialGradient id="spec" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4ec" stop-opacity="0.92"/>
+      <stop offset="65%" stop-color="#ffd5c2" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffd5c2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rim" cx="76%" cy="76%" r="58%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="398" rx="118" ry="22" fill="#000" opacity="0.42"/>
+  <path d="M256 108c78 0 138 56 142 136 4 74-46 138-126 146-78 8-148-44-154-122-6-86 58-160 138-160z" fill="url(#clay)"/>
+  <path d="M256 108c78 0 138 56 142 136 4 74-46 138-126 146-78 8-148-44-154-122-6-86 58-160 138-160z" fill="url(#rim)"/>
+  <ellipse cx="204" cy="186" rx="46" ry="26" transform="rotate(-26 204 186)" fill="url(#spec)"/>
+</svg>
