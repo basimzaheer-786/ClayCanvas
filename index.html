@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#111216" />
+  <meta name="theme-color" content="#151413" />
   <title>ClayCanvas Pro — 2.5D Sculpt &amp; Paint Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -521,7 +521,12 @@
       }
       /* Keep bottom canvas bar cleanly above the safe-area mobile dock */
       #canvas-zoom-bar, .bottom-view-bar {
-        bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      @supports (-webkit-touch-callout: none) {
+        header {
+          padding-top: max(12px, env(safe-area-inset-top, 0px)) !important;
+        }
       }
     }
     @media (min-width: 1024px) {
@@ -575,10 +580,7 @@
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#151413" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ClayCanvas" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -586,7 +588,7 @@
 <body class="h-screen w-screen flex flex-col">
 
   <!-- Top Header Bar -->
-  <header class="h-12 shrink-0 glass-panel border-t-0 border-x-0 px-3 flex items-center justify-between gap-2 z-30">
+  <header class="shrink-0 glass-panel border-t-0 border-x-0 px-3 flex items-center justify-between gap-2 z-30" style="min-height: calc(48px + env(safe-area-inset-top, 0px)); padding-top: max(10px, env(safe-area-inset-top, 0px)); padding-bottom: 6px;">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#e07a5f] to-[#b54d36] flex items-center justify-center shadow-sm shrink-0">
         <i data-lucide="cuboid" class="w-4 h-4 text-white"></i>
@@ -776,7 +778,7 @@
       </div>
 
       <!-- Compact Spider-Verse Controls Pill (auto-appears when Spider-Verse material is active) -->
-      <div id="comic-controls-pill" class="hidden absolute bottom-[166px] sm:bottom-[110px] left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-1.5 flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2.5 gap-y-1 shadow-xl z-30 whitespace-nowrap max-w-[96vw] border border-fuchsia-400/25">
+      <div id="comic-controls-pill" class="hidden absolute bottom-[calc(198px+env(safe-area-inset-bottom))] sm:bottom-[110px] left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-1.5 flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2.5 gap-y-1 shadow-xl z-30 whitespace-nowrap max-w-[96vw] border border-fuchsia-400/25">
         <div class="flex items-center gap-1 text-[10px] text-gray-200 font-medium" title="Halftone / Ben-Day dot matrix size">
           <span>Dots</span>
           <input id="comic-dot-slider" type="range" min="3" max="12" step="0.5" value="6" class="studio-slider w-12 sm:w-14" />
@@ -806,7 +808,7 @@
       </div>
 
       <!-- Shared Stylized Material Controls Pill (Paperman | Feast | 2D Classic) -->
-      <div id="mat-controls-pill" class="hidden absolute bottom-[166px] sm:bottom-[110px] left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-1.5 flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2.5 gap-y-1 shadow-xl z-30 whitespace-nowrap max-w-[96vw] border border-amber-400/25">
+      <div id="mat-controls-pill" class="hidden absolute bottom-[calc(198px+env(safe-area-inset-bottom))] sm:bottom-[110px] left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-1.5 flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2.5 gap-y-1 shadow-xl z-30 whitespace-nowrap max-w-[96vw] border border-amber-400/25">
         <!-- Paperman controls -->
         <div id="mc-paperman-group" class="hidden flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2.5 gap-y-1">
           <div class="flex items-center gap-1 text-[10px] text-gray-200 font-medium" title="Graphite outline &amp; crease weight">
@@ -986,7 +988,7 @@
       </div>
 
       <!-- Compact Stabilizer Pill (auto-appears for Brush, Paint, Smooth & Carve) -->
-      <div id="tool-stab-pill" class="hidden absolute bottom-[126px] sm:bottom-[66px] left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 shadow-lg z-30 whitespace-nowrap w-max max-w-[96vw]" title="Stroke Stabilizer — smooths shaky hand lines across Lasso, Brush, Paint, Carve &amp; Smooth">
+      <div id="tool-stab-pill" class="hidden absolute bottom-[calc(148px+env(safe-area-inset-bottom))] sm:bottom-[66px] left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 shadow-lg z-30 whitespace-nowrap w-max max-w-[96vw]" title="Stroke Stabilizer — smooths shaky hand lines across Lasso, Brush, Paint, Carve &amp; Smooth">
         <div id="paint-mode-toggle" class="hidden flex items-center gap-0.5 bg-black/45 p-0.5 rounded-full border border-white/10" title="Paint mode">
           <button data-pm="brush" type="button" class="pm-btn px-2 py-0.5 rounded-full text-[9px] font-semibold bg-[#d97757] text-white transition">Brush</button>
           <button data-pm="lasso" type="button" class="pm-btn px-2 py-0.5 rounded-full text-[9px] font-medium text-gray-300 hover:text-white transition">Lasso</button>
@@ -1058,7 +1060,7 @@
       </div>
 
       <!-- Zero-Scroll Quick Popover Bar (Material & Stamps right on canvas!) -->
-      <div id="quick-pop-mat" class="hidden absolute bottom-[122px] sm:bottom-16 left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-2 flex items-center gap-1.5 shadow-2xl z-30 max-w-[94vw] overflow-x-auto thin-scroll">
+      <div id="quick-pop-mat" class="hidden absolute bottom-[calc(146px+env(safe-area-inset-bottom))] sm:bottom-16 left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-2 flex items-center gap-1.5 shadow-2xl z-30 max-w-[94vw] overflow-x-auto thin-scroll">
         <button class="qmat-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-[#d97757]/25 border border-[#d97757]/60 text-white whitespace-nowrap shrink-0 transition" data-qmat="wet-clay">Wet Clay</button>
         <button class="qmat-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/6 border border-white/10 text-gray-300 hover:text-white whitespace-nowrap shrink-0 transition" data-qmat="matte">Matte</button>
         <button class="qmat-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-white/6 border border-white/10 text-gray-300 hover:text-white whitespace-nowrap shrink-0 transition" data-qmat="porcelain">Porcelain</button>
@@ -1082,7 +1084,7 @@
         <button class="qmat-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-fuchsia-500/15 border border-fuchsia-400/40 text-fuchsia-100 hover:text-white whitespace-nowrap shrink-0 transition" data-qmat="mielgo">Mielgo</button>
       </div>
 
-      <div id="quick-pop-stamps" class="hidden absolute bottom-[122px] sm:bottom-16 left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-2 flex items-center gap-1.5 shadow-2xl z-30 max-w-[94vw] overflow-x-auto thin-scroll">
+      <div id="quick-pop-stamps" class="hidden absolute bottom-[calc(146px+env(safe-area-inset-bottom))] sm:bottom-16 left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-2.5 py-2 flex items-center gap-1.5 shadow-2xl z-30 max-w-[94vw] overflow-x-auto thin-scroll">
         <button class="qstamp-btn px-2.5 py-1.5 rounded-lg bg-white/8 hover:bg-white/18 border border-white/10 text-[11px] text-gray-100 whitespace-nowrap shrink-0 transition" data-qstamp="pebble">&#9711; Pebble</button>
         <button class="qstamp-btn px-2.5 py-1.5 rounded-lg bg-white/8 hover:bg-white/18 border border-white/10 text-[11px] text-gray-100 whitespace-nowrap shrink-0 transition" data-qstamp="teardrop">&#128167; Drop</button>
         <button class="qstamp-btn px-2.5 py-1.5 rounded-lg bg-white/8 hover:bg-white/18 border border-white/10 text-[11px] text-gray-100 whitespace-nowrap shrink-0 transition" data-qstamp="leaf">&#127811; Leaf</button>
@@ -1108,7 +1110,7 @@
       </div>
 
       <!-- Bottom Floating Viewport Controls (Responsive: 2 compact rows on phone, 1 sleek pill on tablet/desktop) -->
-      <div class="absolute bottom-[74px] sm:bottom-4 left-1/2 -translate-x-1/2 glass-panel rounded-2xl sm:rounded-full px-2 py-1 sm:px-2.5 sm:py-1.5 flex flex-col sm:flex-row items-center gap-1 sm:gap-1.5 shadow-xl z-20 max-w-[calc(100vw-16px)]">
+      <div class="absolute bottom-[calc(78px+env(safe-area-inset-bottom))] sm:bottom-4 left-1/2 -translate-x-1/2 glass-panel rounded-2xl sm:rounded-full px-2 py-1 sm:px-2.5 sm:py-1.5 flex flex-col sm:flex-row items-center gap-1 sm:gap-1.5 shadow-xl z-20 max-w-[calc(100vw-16px)]">
         <div class="flex items-center justify-center gap-1 sm:gap-1.5 shrink-0">
           <button id="zoom-out-btn" class="p-0.5 sm:p-1 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition" title="Zoom Out">
             <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
@@ -12331,7 +12333,9 @@
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
   </script>
