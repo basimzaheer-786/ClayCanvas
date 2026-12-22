@@ -521,17 +521,23 @@
       }
       /* Keep bottom canvas bar cleanly above the safe-area mobile dock */
       #canvas-zoom-bar, .bottom-view-bar {
-        bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
       }
       #quick-pop-mat, #quick-pop-stamps {
-        bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(130px + env(safe-area-inset-bottom, 0px)) !important;
       }
       #tool-stab-pill {
-        bottom: calc(148px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
       }
+      /* Hug the zoom bar tightly by default (zero dead gap!) */
       #comic-controls-pill, #mat-controls-pill {
-        bottom: calc(192px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
         padding-right: 18px !important;
+      }
+      /* Auto-lift ONLY when #tool-stab-pill is actually visible on screen */
+      main:has(#tool-stab-pill:not(.hidden)) #comic-controls-pill,
+      main:has(#tool-stab-pill:not(.hidden)) #mat-controls-pill {
+        bottom: calc(184px + env(safe-area-inset-bottom, 0px)) !important;
       }
       #canvas-zoom-bar, #tool-stab-pill, #comic-controls-pill, #mat-controls-pill, #quick-pop-mat, #quick-pop-stamps {
         max-width: calc(100vw - 16px) !important;
@@ -12374,7 +12380,7 @@
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=6').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=7').then((reg) => {
           reg.update().catch(() => {});
         }).catch(() => {});
       });
