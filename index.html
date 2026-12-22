@@ -36,7 +36,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     /* Refined unified pill containment & mobile touch ergonomics */
-    #comic-controls-pill, #mat-controls-pill, #tool-stab-pill, #sketch-controls-pill, #ref-floating-bar,
+    #comic-controls-pill, #mat-controls-pill, #tool-stab-pill, #ref-floating-bar,
     #lasso-context-bar, #stack-quick-pill, #zsphere-context-bar, #tube-context-bar,
     #shape-gizmo-bar, #loomis-controls-pill {
       max-width: calc(100vw - 20px - var(--safe-left) - var(--safe-right)) !important;
@@ -528,7 +528,7 @@
       #comic-controls-pill, #mat-controls-pill {
         padding-right: 18px !important;
       }
-      #canvas-zoom-bar, #tool-stab-pill, #sketch-controls-pill, #comic-controls-pill, #mat-controls-pill, #quick-pop-mat, #quick-pop-stamps {
+      #canvas-zoom-bar, #tool-stab-pill, #comic-controls-pill, #mat-controls-pill, #quick-pop-mat, #quick-pop-stamps {
         max-width: calc(100vw - 16px) !important;
       }
     }
@@ -711,10 +711,6 @@
         <i data-lucide="brush" class="w-4 h-4"></i>
         <span class="text-[9px] font-medium">Paint</span>
       </button>
-      <button class="tool-btn w-10 h-9" data-tool="sketch" title="Sketch Layer — Pencil, Charcoal, Pen &amp; Eraser (K)">
-        <i data-lucide="pencil" class="w-4 h-4"></i>
-        <span class="text-[9px] font-medium">Sketch</span>
-      </button>
       <button id="symmetry-dock-btn" class="tool-btn w-10 h-9" title="Toggle Symmetry Mirror (M)">
         <i data-lucide="flip-horizontal-2" class="w-4 h-4"></i>
         <span class="text-[9px] font-medium">Mirror</span>
@@ -754,8 +750,6 @@
       <div id="canvas-transform" class="relative will-change-transform shrink-0" style="transform: translate(0px, 0px) scale(1) rotate(0deg);">
         <div id="canvas-card-frame" class="rounded-2xl overflow-hidden canvas-paper-shadow relative bg-[#20232b] transition-all duration-300">
           <canvas id="main-canvas" width="480" height="480" class="w-[min(460px,84vw,60vh)] sm:w-[460px] aspect-square h-auto block"></canvas>
-          <!-- High-Res 2x Procedural Sketch Layer (Pencil, Charcoal, Pen, Eraser) -->
-          <canvas id="sketch-canvas" width="960" height="960" class="absolute pointer-events-none" style="left: 0; top: 0; width: 100%; height: 100%; z-index: 6; opacity: 1;"></canvas>
           <!-- Quiet Empty Canvas Onboarding Cue (auto-hides on first shape) -->
           <div id="empty-canvas-cue" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-center px-6 transition-opacity duration-300">
             <div class="w-10 h-10 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-[#e6987e]/80">
@@ -856,42 +850,6 @@
 
       <!-- Unified Bottom HUD Stack (flex-column: zero dead gap & zero overlap on all tools/screens) -->
       <div id="bottom-hud-stack" class="pointer-events-none absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 z-30 w-max max-w-[calc(100vw-16px)]">
-      <!-- Compact Pro Sketch Controls Pill (single-row swipeable, auto-appears on Sketch tool) -->
-      <div id="sketch-controls-pill" class="hidden pointer-events-auto glass-panel rounded-full px-3 py-1.5 flex flex-nowrap items-center justify-start sm:justify-center gap-x-2.5 shadow-xl z-30 whitespace-nowrap max-w-[96vw] overflow-x-auto thin-scroll mob-scroll-fade border border-amber-300/30">
-        <div class="flex items-center gap-0.5 bg-black/45 p-0.5 rounded-full border border-white/10 shrink-0">
-          <button data-sktool="pencil" type="button" class="sk-tool-btn px-2 py-0.5 rounded-full text-[9px] font-semibold bg-[#d97757] text-white transition shrink-0">Pencil</button>
-          <button data-sktool="charcoal" type="button" class="sk-tool-btn px-2 py-0.5 rounded-full text-[9px] font-medium text-gray-300 hover:text-white transition shrink-0">Charcoal</button>
-          <button data-sktool="pen" type="button" class="sk-tool-btn px-2 py-0.5 rounded-full text-[9px] font-medium text-gray-300 hover:text-white transition shrink-0">Pen</button>
-          <button data-sktool="eraser" type="button" class="sk-tool-btn px-2 py-0.5 rounded-full text-[9px] font-medium text-gray-300 hover:text-white transition shrink-0">Eraser</button>
-        </div>
-        <div class="flex items-center gap-1 text-[10px] text-gray-200 font-medium shrink-0">
-          <span>Size</span>
-          <input id="sk-size-slider" type="range" min="1" max="60" step="1" value="6" class="studio-slider w-16 shrink-0" style="touch-action:none; min-width:60px;" />
-          <span id="sk-size-val" class="font-mono text-amber-200 w-6 text-right shrink-0">6</span>
-        </div>
-        <div class="flex items-center gap-1 text-[10px] text-gray-200 font-medium shrink-0" title="Stroke opacity while sketching (auto-dims to trace opacity when sculpting underneath)">
-          <span>Opac</span>
-          <input id="sk-opac-slider" type="range" min="10" max="100" step="5" value="85" class="studio-slider w-16 shrink-0" style="touch-action:none; min-width:60px;" />
-          <span id="sk-opac-val" class="font-mono text-amber-200 w-8 text-right shrink-0">85%</span>
-        </div>
-        <div class="flex items-center gap-1 shrink-0" title="Artist sketch swatches">
-          <button data-skcol="#2b2725" type="button" class="sk-col-btn w-4 h-4 rounded-full border border-white/50 shrink-0" style="background:#2b2725" title="HB Graphite"></button>
-          <button data-skcol="#121110" type="button" class="sk-col-btn w-4 h-4 rounded-full border border-white/25 shrink-0" style="background:#121110" title="Deep Charcoal"></button>
-          <button data-skcol="#9e4736" type="button" class="sk-col-btn w-4 h-4 rounded-full border border-white/25 shrink-0" style="background:#9e4736" title="Sanguine Red Chalk"></button>
-          <button data-skcol="#4b7399" type="button" class="sk-col-btn w-4 h-4 rounded-full border border-white/25 shrink-0" style="background:#4b7399" title="Animator Blue Pencil"></button>
-          <button data-skcol="#f0ebe3" type="button" class="sk-col-btn w-4 h-4 rounded-full border border-white/40 shrink-0" style="background:#f0ebe3" title="White Chalk"></button>
-        </div>
-        <button id="sk-pos-btn" type="button" class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-sky-500/25 text-sky-100 border border-sky-400/40 transition shrink-0" title="Float sketch Above clay to trace over, or Below clay">Above</button>
-        <button id="sk-eye-btn" type="button" class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/25 text-emerald-100 border border-emerald-400/40 transition shrink-0" title="Show or hide sketch layer">Shown</button>
-        <div class="flex items-center gap-1 text-[10px] text-amber-200/90 font-medium shrink-0" title="Sketch visibility opacity while sculpting underneath">
-          <span>Trace</span>
-          <input id="sk-refopac-slider" type="range" min="10" max="100" step="2" value="48" class="studio-slider w-14 shrink-0" style="touch-action:none; min-width:56px;" />
-          <span id="sk-refopac-val" class="font-mono text-amber-200 w-8 text-right shrink-0">48%</span>
-        </div>
-        <button id="sk-undo-btn" type="button" class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-white/10 hover:bg-white/20 text-gray-200 transition shrink-0" title="Undo last sketch stroke">Undo</button>
-        <button id="sk-redo-btn" type="button" class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-white/10 hover:bg-white/20 text-gray-200 transition shrink-0" title="Redo sketch stroke">Redo</button>
-        <button id="sk-clear-btn" type="button" class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 transition shrink-0" title="Clear sketch layer">Clear</button>
-      </div>
       <div id="comic-controls-pill" class="hidden pointer-events-auto glass-panel rounded-full px-3 py-1.5 flex flex-nowrap items-center justify-start sm:justify-center gap-x-3 shadow-xl z-30 whitespace-nowrap max-w-[96vw] overflow-x-auto thin-scroll mob-scroll-fade border border-fuchsia-400/25">
         <div class="flex items-center gap-1 text-[10px] text-gray-200 font-medium shrink-0" title="Halftone dot matrix size">
           <span>Dots</span>
@@ -1763,12 +1721,6 @@
             </div>
           </div>
 
-          <!-- Optional Include Sketch Layer toggle (OFF by default for clean 3D renders) -->
-          <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer select-none">
-            <span class="text-[11px] font-medium text-gray-200">Include Sketch Layer in Export</span>
-            <input id="exp-include-sketch" type="checkbox" class="w-4 h-4 accent-[#d97757] rounded cursor-pointer" />
-          </label>
-
           <!-- Actions: Save directly to iOS Photos (Share Sheet) + Download PNG -->
           <div class="flex items-center gap-2 pt-1">
             <button id="exp-photos-btn" type="button" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold bg-[#d97757] hover:bg-[#e5896b] active:scale-[0.98] text-white shadow-lg flex items-center justify-center gap-1.5 transition">
@@ -2364,10 +2316,6 @@
       <button class="tool-btn px-2 py-1.5 shrink-0" data-tool="paint">
         <i data-lucide="brush" class="w-4 h-4"></i>
         <span class="text-[9px]">Paint</span>
-      </button>
-      <button class="tool-btn px-2 py-1.5 shrink-0" data-tool="sketch">
-        <i data-lucide="pencil" class="w-4 h-4"></i>
-        <span class="text-[9px]">Sketch</span>
       </button>
       <button id="symmetry-mob-btn" class="tool-btn px-2 py-1.5 shrink-0" title="Mirror">
         <i data-lucide="flip-horizontal-2" class="w-4 h-4"></i>
@@ -3081,17 +3029,8 @@
       }
 
       function updateUndoButtons() {
-        const isSk = state.tool === 'sketch' && typeof skState !== 'undefined' && skState;
-        const uLen = isSk ? skState.undoStack.length : state.undoStack.length;
-        const rLen = isSk ? skState.redoStack.length : state.redoStack.length;
-        const ub = document.getElementById('undo-btn');
-        const rb = document.getElementById('redo-btn');
-        if (ub) ub.disabled = uLen === 0;
-        if (rb) rb.disabled = rLen === 0;
-        const sku = document.getElementById('sk-undo-btn');
-        const skr = document.getElementById('sk-redo-btn');
-        if (sku) { sku.disabled = !(typeof skState !== 'undefined' && skState && skState.undoStack.length > 0); sku.style.opacity = sku.disabled ? '0.4' : '1'; }
-        if (skr) { skr.disabled = !(typeof skState !== 'undefined' && skState && skState.redoStack.length > 0); skr.style.opacity = skr.disabled ? '0.4' : '1'; }
+        document.getElementById('undo-btn').disabled = state.undoStack.length === 0;
+        document.getElementById('redo-btn').disabled = state.redoStack.length === 0;
       }
 
       function getActiveLayer() {
@@ -5893,7 +5832,7 @@
             ctx.putImageData(gImg, 0, 0);
           }
         }
-        const totalShapes = state.layers.reduce((sum, l) => sum + (l.type === 'image' ? 1 : l.shapes.length), 0) + ((typeof skState !== 'undefined' && skState && skState.hasContent) ? 1 : 0);
+        const totalShapes = state.layers.reduce((sum, l) => sum + (l.type === 'image' ? 1 : l.shapes.length), 0);
         const cueEl = document.getElementById('empty-canvas-cue');
         if (cueEl) cueEl.style.opacity = totalShapes === 0 ? '1' : '0';
         renderSelectionOverlay();
@@ -6243,7 +6182,6 @@
         document.getElementById('zoom-readout').textContent = `${Math.round(state.zoom * 100)}%`;
         const normRot = Math.round(((state.rotation % 360) + 540) % 360 - 180);
         document.getElementById('rot-readout').textContent = `${normRot}°`;
-        if (typeof syncSketchTransform === 'function') syncSketchTransform();
       }
 
       function showGestureHud(visible) {
@@ -6436,7 +6374,7 @@
 
       viewportEl.addEventListener('pointerdown', (e) => {
         if (state.view3D) return;
-        if (e.target.closest('button, input, label, #bottom-hud-stack, #light-orb, #oklab-wheel-wrap, #floating-color-panel, #ref-floating-bar, #shape-gizmo-bar, #lasso-context-bar, #zsphere-context-bar, #tube-context-bar, #stack-quick-pill, #bg-popover, #forge-panel, #quick-pop-mat, #quick-pop-stamps, #quick-chips, #tool-stab-pill, #sketch-controls-pill, #comic-controls-pill, #mat-controls-pill, #loomis-controls-pill')) return;
+        if (e.target.closest('button, input, label, #bottom-hud-stack, #light-orb, #oklab-wheel-wrap, #floating-color-panel, #ref-floating-bar, #shape-gizmo-bar, #lasso-context-bar, #zsphere-context-bar, #tube-context-bar, #stack-quick-pill, #bg-popover, #forge-panel, #quick-pop-mat, #quick-pop-stamps, #quick-chips, #tool-stab-pill, #comic-controls-pill, #mat-controls-pill, #loomis-controls-pill')) return;
         state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (state.activePointers.size === 1) {
           state.tapStartTime = performance.now();
@@ -6447,7 +6385,6 @@
         }
         if (state.activePointers.size >= 2) {
           try { viewportEl.setPointerCapture(e.pointerId); } catch (_) {}
-          if (window._skActive && typeof cancelSketchStrokeForGesture === 'function') cancelSketchStrokeForGesture();
           if (state.activePointers.size === 2 || !state.gestureActive) {
             beginTwoFingerGesture();
           }
@@ -6506,14 +6443,6 @@
         }
 
         if (!pt.inBounds) return;
-
-        if (tool === 'sketch') {
-          if (typeof beginSketchStroke === 'function') {
-            beginSketchStroke(pt.x, pt.y, e.pressure, e.pointerType);
-            try { viewportEl.setPointerCapture(e.pointerId); } catch (_) {}
-          }
-          return;
-        }
 
         if (tool === 'select') {
           const dispScale = (canvasEl.offsetWidth || 460) / RES;
@@ -7087,18 +7016,14 @@
         // Update brush cursor preview
         const cursor = document.getElementById('brush-cursor');
         const tool = getEffectiveTool();
-        if (tool === 'sketch' && window._skActive) {
-          if (typeof moveSketchStroke === 'function') moveSketchStroke(pt.x, pt.y, e.pressure, e.pointerType);
-          return;
-        }
-        if ((tool === 'brush' || tool === 'sphere' || tool === 'smooth' || tool === 'carve' || tool === 'sketch' || (tool === 'paint' && (state.paintMode || 'brush') === 'brush')) && pt.inBounds && !state.isPanning && !state.isRotating) {
+        if ((tool === 'brush' || tool === 'sphere' || tool === 'smooth' || tool === 'carve' || (tool === 'paint' && (state.paintMode || 'brush') === 'brush')) && pt.inBounds && !state.isPanning && !state.isRotating) {
           cursor.classList.remove('hidden');
-          const d = (tool === 'sketch' ? (((typeof skState !== 'undefined' && skState) ? skState.size : 6) * 2) : (state.brushSize * 2)) * (canvasEl.offsetWidth / RES);
+          const d = (state.brushSize * 2) * (canvasEl.offsetWidth / RES);
           cursor.style.width = `${d}px`;
           cursor.style.height = `${d}px`;
           cursor.style.left = `${pt.localX}px`;
           cursor.style.top = `${pt.localY}px`;
-          cursor.style.borderColor = tool === 'sketch' ? 'rgba(251,191,36,0.9)' : tool === 'smooth' ? 'rgba(167,243,208,0.95)' : tool === 'carve' ? 'rgba(248,113,113,0.95)' : tool === 'paint' ? state.color : (state.blendMode === 'melt' ? 'rgba(224,122,95,0.9)' : 'rgba(56,189,248,0.9)');
+          cursor.style.borderColor = tool === 'smooth' ? 'rgba(167,243,208,0.95)' : tool === 'carve' ? 'rgba(248,113,113,0.95)' : tool === 'paint' ? state.color : (state.blendMode === 'melt' ? 'rgba(224,122,95,0.9)' : 'rgba(56,189,248,0.9)');
         } else {
           cursor.classList.add('hidden');
         }
@@ -7497,7 +7422,6 @@
         if (e && typeof e.pointerId === 'number') {
           state.activePointers.delete(e.pointerId);
         }
-        if (window._skActive && typeof endSketchStroke === 'function') endSketchStroke();
         if (state.gestureActive) {
           if (state.activePointers.size < 2) {
             showGestureHud(false);
@@ -7513,14 +7437,10 @@
               state.panY = state.gestureStartPanY;
               updateViewportTransform();
               if (state.tapMaxPointers === 2) {
-                if (state.tool === 'sketch' && typeof sketchUndo === 'function') {
-                  sketchUndo();
-                } else if (state.undoStack.length > 0) { undo(); showToast('Undo'); }
+                if (state.undoStack.length > 0) { undo(); showToast('Undo'); }
                 else showToast('Nothing to undo');
               } else if (state.tapMaxPointers >= 3) {
-                if (state.tool === 'sketch' && typeof sketchRedo === 'function') {
-                  sketchRedo();
-                } else if (state.redoStack.length > 0) { redo(); showToast('Redo'); }
+                if (state.redoStack.length > 0) { redo(); showToast('Redo'); }
                 else showToast('Nothing to redo');
               }
             }
@@ -7716,7 +7636,6 @@
         else if (k === 's') setTool('smooth');
         else if (k === 'c') setTool('carve');
         else if (k === 'p') setTool('paint');
-        else if (k === 'k') setTool('sketch');
         else if (k === 'm') toggleSymmetry();
         else if (k === 'enter' && state.isLassoing && state.lassoDrawMode === 'poly') finalizeLassoPolygon();
         else if (k === 'escape' && state.isLassoing) { state.isLassoing = false; state.lassoPoints = []; state.lassoHoverPt = null; document.getElementById('lctx-poly-actions')?.classList.add('hidden'); renderSelectionOverlay(); }
@@ -7787,7 +7706,6 @@
         const lBar = document.getElementById('lasso-context-bar');
         if (lBar) lBar.classList.toggle('hidden', tool !== 'lasso');
         const qChips = document.getElementById('quick-chips');
-        if (qChips) qChips.classList.toggle('hidden', tool === 'sketch');
         if (qChips) qChips.classList.toggle('max-sm:hidden', tool === 'lasso' || tool === 'zsphere' || tool === 'tube' || tool === 'forge');
         const zBar = document.getElementById('zsphere-context-bar');
         if (zBar) zBar.classList.toggle('hidden', tool !== 'zsphere');
@@ -7800,9 +7718,8 @@
         if (fgBar) fgBar.classList.toggle('hidden', tool !== 'forge');
         if (tool === 'forge' && typeof updateForgePreview === 'function') updateForgePreview();
         const sqEl = document.getElementById('stack-quick-pill');
-        if (sqEl) sqEl.classList.toggle('hidden', tool === 'sketch' || tool === 'lasso' || tool === 'zsphere' || tool === 'tube' || tool === 'forge' || (tool === 'select' && !!state.selectedShapeId));
+        if (sqEl) sqEl.classList.toggle('hidden', tool === 'lasso' || tool === 'zsphere' || tool === 'tube' || tool === 'forge' || (tool === 'select' && !!state.selectedShapeId));
         if (typeof syncToolStabVisibility === 'function') syncToolStabVisibility();
-        if (typeof syncSketchLayerUI === 'function') syncSketchLayerUI();
         if (typeof syncUnifiedSoftUI === 'function') syncUnifiedSoftUI();
         const pmTg = document.getElementById('paint-mode-toggle');
         if (pmTg) pmTg.classList.toggle('hidden', tool !== 'paint');
@@ -7842,8 +7759,6 @@
       function syncTopModeBar() {
         if (typeof syncUnifiedSoftUI === 'function') syncUnifiedSoftUI();
         const meltBtn = document.getElementById('mode-melt-btn');
-        const _mGrp = meltBtn ? meltBtn.parentElement : null;
-        if (_mGrp) { _mGrp.style.opacity = state.tool === 'sketch' ? '0.35' : '1'; _mGrp.style.pointerEvents = state.tool === 'sketch' ? 'none' : ''; }
         const sepBtn = document.getElementById('mode-separate-btn');
         const sclBtn = document.getElementById('mode-sculpt-btn');
         const offCls = 'px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all text-gray-400 hover:text-white';
@@ -7913,7 +7828,6 @@
       }
 
       function undo() {
-        if (state.tool === 'sketch' && typeof sketchUndo === 'function') { sketchUndo(); return; }
         if (typeof clearStuckInteractionFlags === 'function') clearStuckInteractionFlags();
         const cur = cloneDoc();
         let next = null;
@@ -7933,7 +7847,6 @@
       }
 
       function redo() {
-        if (state.tool === 'sketch' && typeof sketchRedo === 'function') { sketchRedo(); return; }
         if (typeof clearStuckInteractionFlags === 'function') clearStuckInteractionFlags();
         const cur = cloneDoc();
         let next = null;
@@ -8118,7 +8031,7 @@
 
           list.appendChild(row);
         }
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
       }
 
       function renderShapePanel() {
@@ -8307,23 +8220,6 @@
         } else {
           renderScene();
           sctx.drawImage(canvasEl, 0, 0);
-        }
-        // Optionally composite high-res Sketch Layer in exact Card/Infinite alignment
-        const _incSk = !!document.getElementById('exp-include-sketch')?.checked;
-        if (_incSk && typeof skCanvas !== 'undefined' && skCanvas && typeof skState !== 'undefined' && skState && skState.visible && skState.hasContent) {
-          sctx.save();
-          sctx.globalAlpha = clamp(skState.refOpacity ?? 1, 0.1, 1);
-          if (state.canvasMode === 'infinite' && !state.view3D && typeof getInfiniteCamera === 'function') {
-            const cam = getInfiniteCamera();
-            const span = Math.max(1e-3, cam.span);
-            const dx = (-cam.offX / span) * RES;
-            const dy = (-cam.offY / span) * RES;
-            const dw = (RES / span) * RES;
-            sctx.drawImage(skCanvas, dx, dy, dw, dw);
-          } else {
-            sctx.drawImage(skCanvas, 0, 0, RES, RES);
-          }
-          sctx.restore();
         }
         state.isDrawing = _pDraw; state.isDraggingShape = _pDrag; state.isDraggingZNode = _pZ; state.isDraggingTubeNode = _pT; state.isLightDragging = _pL;
 
@@ -8547,7 +8443,6 @@
         showToast(`Saved ${filename}`);
       }
 
-      document.getElementById('exp-include-sketch')?.addEventListener('change', () => { if (typeof updateExportPreview === 'function') updateExportPreview(); });
       document.getElementById('exp-download-btn')?.addEventListener('click', () => {
         if (!expOutputCanvas) renderExportCanvas();
         const tag = expState.bg === 'transparent' ? 'cutout' : state.material;
@@ -9541,7 +9436,6 @@
       }
 
       function syncStackQuickPill() {
-        if (state.tool === 'sketch') { const _s = document.getElementById('stack-quick-pill'); if (_s) _s.classList.add('hidden'); return; }
         if (typeof syncUnifiedSoftUI === 'function') syncUnifiedSoftUI();
         const quniBtn = document.getElementById('sq-unified-btn');
         const qstBtn = document.getElementById('sq-softtop-btn');
@@ -10970,7 +10864,7 @@
         v3Btn.classList.toggle('text-white', state.view3D);
         const w3 = document.getElementById('webgl-3d-wrap');
         const cWrap = document.getElementById('canvas-transform');
-        const hideIn3D = ['stack-quick-pill', 'quick-chips', 'lasso-context-bar', 'zsphere-context-bar', 'tube-context-bar', 'shape-gizmo-bar', 'bg-popover', 'forge-panel', 'sketch-controls-pill', 'comic-controls-pill', 'mat-controls-pill', 'tool-stab-pill', 'ref-floating-bar'];
+        const hideIn3D = ['stack-quick-pill', 'quick-chips', 'lasso-context-bar', 'zsphere-context-bar', 'tube-context-bar', 'shape-gizmo-bar', 'bg-popover', 'forge-panel', 'comic-controls-pill', 'mat-controls-pill', 'tool-stab-pill', 'ref-floating-bar'];
         if (state.view3D) {
           hideIn3D.forEach(id => document.getElementById(id)?.classList.add('hidden'));
           const _orb3 = document.getElementById('corner-light-orb'); if (_orb3) _orb3.style.display = 'none';
@@ -11155,7 +11049,7 @@
 
       function syncComicUI() {
         const pill = document.getElementById('comic-controls-pill');
-        if (pill) pill.classList.toggle('hidden', state.tool === 'sketch' || state.material !== 'comic');
+        if (pill) pill.classList.toggle('hidden', state.material !== 'comic');
         const ds = document.getElementById('comic-dot-slider');
         const dv = document.getElementById('comic-dot-val');
         if (ds) ds.value = String(state.comicDotSize);
@@ -11236,7 +11130,7 @@
         const gPp = document.getElementById('mc-puppet-group');
         const m = state.material;
         const show = (m === 'paperman' || m === 'feast' || m === 'storybook' || m === 'mielgo' || m === 'renaissance' || m === 'xerox' || m === 'puppet');
-        if (pill) pill.classList.toggle('hidden', state.tool === 'sketch' || !show);
+        if (pill) pill.classList.toggle('hidden', !show);
         if (gPm) gPm.classList.toggle('hidden', m !== 'paperman');
         if (gFt) gFt.classList.toggle('hidden', m !== 'feast');
         if (gSb) gSb.classList.toggle('hidden', m !== 'storybook');
@@ -12112,7 +12006,7 @@
       if (typeof applyBackdropAndCanvasMode === 'function') applyBackdropAndCanvasMode();
       syncStabilizerUI();
       syncComicUI();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       {
         const [r, g, b] = hexToRgb(state.color);
         state.oklab = rgbToOklab(r, g, b);
@@ -12466,516 +12360,6 @@
         }
       })();
 
-
-      // ============================================================
-      // PRO SKETCH LAYER ENGINE (2x Retina Buffer, Procedural Grain,
-      // Pressure/Velocity Dynamics: Pencil, Charcoal, Pen, Eraser)
-      // ============================================================
-      var SK_SIZE = 960;
-      var SK_STORAGE_KEY = 'claycanvas_sketch_layer_v1';
-      var skCanvas = document.getElementById('sketch-canvas');
-      var skCtx = skCanvas ? skCanvas.getContext('2d', { willReadFrequently: false }) : null;
-
-      var skState = {
-        subtool: 'pencil', // pencil | charcoal | pen | eraser
-        size: 6,
-        opacity: 0.85,
-        color: '#f0ebe3', // default chalk shows crisply on dark warm clay stage
-        visible: true,
-        above: true,
-        refOpacity: 0.48,
-        undoStack: [],
-        redoStack: [],
-        lastPt: null,
-        lastMid: null,
-        lastTime: 0,
-        lastWidth: 4,
-        hasContent: false,
-        strokeStartTime: 0,
-        strokePointCount: 0,
-        _savedRedoOnStart: null,
-        _preDotSnap: null
-      };
-
-      // Procedural 256x256 cold-press paper tooth texture (cached once for zero-lag drawing)
-      var skGrainCanvas = document.createElement('canvas');
-      skGrainCanvas.width = 256;
-      skGrainCanvas.height = 256;
-      (function buildPaperGrain() {
-        const gctx = skGrainCanvas.getContext('2d');
-        const img = gctx.createImageData(256, 256);
-        const d = img.data;
-        let seed = 13379;
-        const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-        for (let y = 0; y < 256; y++) {
-          for (let x = 0; x < 256; x++) {
-            const idx = (y * 256 + x) * 4;
-            const n1 = rnd();
-            const n2 = Math.sin(x * 0.28 + y * 0.19) * 0.5 + 0.5;
-            const n3 = Math.cos(x * 0.13 - y * 0.31) * 0.5 + 0.5;
-            const tooth = n1 * 0.62 + n2 * 0.20 + n3 * 0.18;
-            d[idx] = d[idx + 1] = d[idx + 2] = 255;
-            // High alpha = raised paper ridge catches graphite/charcoal; low alpha = valley stays clean
-            d[idx + 3] = Math.round(tooth * tooth * 255);
-          }
-        }
-        gctx.putImageData(img, 0, 0);
-      })();
-
-      var skGrainData = skGrainCanvas.getContext('2d').getImageData(0, 0, 256, 256).data;
-      function _skToothAt(x, y) {
-        const gx = ((x | 0) & 255);
-        const gy = ((y | 0) & 255);
-        return skGrainData[(gy * 256 + gx) * 4 + 3] / 255;
-      }
-
-      function _hexToRgb(hex) {
-        const h = (hex || '#f0ebe3').replace('#', '');
-        const v = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
-        return { r: (v >> 16) & 255, g: (v >> 8) & 255, b: v & 255 };
-      }
-
-      function _skSaveStorage() {
-        if (!skCanvas) return;
-        try {
-          if (!skState.hasContent) {
-            localStorage.removeItem(SK_STORAGE_KEY);
-            return;
-          }
-          const url = skCanvas.toDataURL('image/png');
-          if (url.length < 3500000) localStorage.setItem(SK_STORAGE_KEY, url);
-        } catch (_) {}
-      }
-
-      function _skLoadStorage() {
-        if (!skCanvas || !skCtx) return;
-        try {
-          const url = localStorage.getItem(SK_STORAGE_KEY);
-          if (!url) return;
-          const img = new Image();
-          img.onload = () => {
-            skCtx.clearRect(0, 0, SK_SIZE, SK_SIZE);
-            skCtx.drawImage(img, 0, 0, SK_SIZE, SK_SIZE);
-            skState.hasContent = true;
-            syncSketchLayerUI();
-          };
-          img.src = url;
-        } catch (_) {}
-      }
-
-      function _skPushUndo() {
-        if (!skCanvas || !skCtx) return;
-        try {
-          const snap = skCanvas.toDataURL('image/png');
-          skState.undoStack.push(snap);
-          skState.redoStack = [];
-          if (skState.undoStack.length > 30) skState.undoStack.shift();
-          if (typeof updateUndoButtons === 'function') updateUndoButtons();
-        } catch (_) {}
-      }
-      function _skRestoreSnap(dataUrl, cb) {
-        if (!skCtx || !dataUrl) return;
-        const img = new Image();
-        img.onload = () => {
-          skCtx.clearRect(0, 0, SK_SIZE, SK_SIZE);
-          skCtx.drawImage(img, 0, 0, SK_SIZE, SK_SIZE);
-          skState.hasContent = true;
-          _skSaveStorage();
-          if (typeof updateUndoButtons === 'function') updateUndoButtons();
-          if (cb) cb();
-        };
-        img.src = dataUrl;
-      }
-
-      function _skPressure(rawP, pType, speed) {
-        if (pType === 'pen' && typeof rawP === 'number' && rawP > 0) {
-          return clamp(rawP, 0.08, 1.0);
-        }
-        // Smart velocity simulation for finger / mouse so lines still taper like Procreate!
-        return clamp(1.0 - speed * 0.14, 0.28, 1.0);
-      }
-
-      function _skStampDab(x, y, prevX, prevY, pressure, tool, rgb) {
-        if (!skCtx) return;
-        const sizePx = skState.size * 2.0; // 2x retina buffer
-        const alphaBase = skState.opacity;
-
-        if (tool === 'eraser') {
-          const r = Math.max(2, sizePx * (0.65 + pressure * 0.65));
-          skCtx.save();
-          skCtx.globalCompositeOperation = 'destination-out';
-          const grad = skCtx.createRadialGradient(x, y, r * 0.2, x, y, r);
-          grad.addColorStop(0, `rgba(0,0,0,${clamp(alphaBase, 0.15, 1)})`);
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          skCtx.fillStyle = grad;
-          skCtx.beginPath();
-          skCtx.arc(x, y, r, 0, Math.PI * 2);
-          skCtx.fill();
-          skCtx.restore();
-          return;
-        }
-
-        if (tool === 'pencil') {
-          // Procreate HB/2B Graphite: paper-tooth catch + soft micro-grain core + tapered pressure
-          const r = Math.max(0.8, sizePx * 0.42 * (0.45 + pressure * 0.85));
-          const tooth = _skToothAt(x, y);
-          const a = clamp(alphaBase * (0.14 + pressure * 0.24) * (0.45 + tooth * 0.85), 0.02, 0.55);
-          skCtx.fillStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${a.toFixed(3)})`;
-          skCtx.beginPath();
-          skCtx.arc(x, y, r, 0, Math.PI * 2);
-          skCtx.fill();
-          // Fine graphite tooth speckles around the core
-          const specks = Math.max(1, Math.min(4, Math.round(r * 0.7)));
-          for (let i = 0; i < specks; i++) {
-            const ang = Math.random() * Math.PI * 2;
-            const dist = Math.random() * r * 1.15;
-            const sx = x + Math.cos(ang) * dist;
-            const sy = y + Math.sin(ang) * dist;
-            const t2 = _skToothAt(sx, sy);
-            if (t2 > 0.36) {
-              const sa = a * t2 * 0.75;
-              skCtx.fillStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${sa.toFixed(3)})`;
-              skCtx.fillRect(sx, sy, 1.35, 1.35);
-            }
-          }
-          return;
-        }
-
-        if (tool === 'charcoal') {
-          // Expressive Vine Charcoal: rotated elliptical dry-tooth bristle + powdery dust edge
-          const dx = x - prevX, dy = y - prevY;
-          const ang = (Math.abs(dx) + Math.abs(dy) > 0.1) ? Math.atan2(dy, dx) : 0;
-          const rx = Math.max(2.0, sizePx * 0.85 * (0.55 + pressure * 0.7));
-          const ry = Math.max(1.2, rx * 0.48);
-          const tooth = _skToothAt(x, y);
-          skCtx.save();
-          skCtx.translate(x, y);
-          skCtx.rotate(ang + 0.35);
-          const nDabs = 3;
-          for (let i = 0; i < nDabs; i++) {
-            const ox = (Math.random() - 0.5) * rx * 0.5;
-            const oy = (Math.random() - 0.5) * ry * 0.7;
-            const tLocal = _skToothAt(x + ox * 2, y + oy * 2);
-            if (tLocal < 0.22) continue;
-            const a = clamp(alphaBase * (0.09 + pressure * 0.16) * (0.35 + tLocal * 0.9), 0.015, 0.38);
-            skCtx.fillStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${a.toFixed(3)})`;
-            skCtx.beginPath();
-            skCtx.ellipse(ox, oy, rx * (0.65 + Math.random() * 0.45), ry * (0.5 + Math.random() * 0.6), 0, 0, Math.PI * 2);
-            skCtx.fill();
-          }
-          // Subtle dry charcoal dust halo
-          if (tooth > 0.52) {
-            skCtx.fillStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${(alphaBase * 0.045).toFixed(3)})`;
-            skCtx.fillRect((Math.random() - 0.5) * rx * 1.9, (Math.random() - 0.5) * ry * 2.2, 2.0, 2.0);
-          }
-          skCtx.restore();
-          return;
-        }
-      }
-
-      function _skDrawSegment(p0, p1, w0, w1, rgb, tool) {
-        if (!skCtx) return;
-        if (tool === 'pen') {
-          // Crisp tapered studio fineliner / fountain ink
-          const dist = Math.max(0.5, Math.hypot(p1.x - p0.x, p1.y - p0.y));
-          const steps = Math.max(1, Math.ceil(dist / 1.5));
-          skCtx.fillStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${clamp(skState.opacity, 0.1, 1).toFixed(3)})`;
-          for (let i = 0; i <= steps; i++) {
-            const t = i / steps;
-            const x = p0.x + (p1.x - p0.x) * t;
-            const y = p0.y + (p1.y - p0.y) * t;
-            const r = Math.max(0.7, (w0 + (w1 - w0) * t) * 0.5);
-            skCtx.beginPath();
-            skCtx.arc(x, y, r, 0, Math.PI * 2);
-            skCtx.fill();
-          }
-          return;
-        }
-        const dist = Math.max(0.5, Math.hypot(p1.x - p0.x, p1.y - p0.y));
-        const spacing = tool === 'charcoal' ? Math.max(1.8, skState.size * 0.35) : Math.max(0.9, skState.size * 0.18);
-        const steps = Math.max(1, Math.ceil(dist / spacing));
-        for (let i = 1; i <= steps; i++) {
-          const t = i / steps;
-          const x = p0.x + (p1.x - p0.x) * t;
-          const y = p0.y + (p1.y - p0.y) * t;
-          const pr = (w0 + (w1 - w0) * t);
-          _skStampDab(x, y, p0.x, p0.y, pr, tool, rgb);
-        }
-      }
-
-      function beginSketchStroke(cx, cy, pressure, pointerType) {
-        if (typeof skCanvas === 'undefined' || !skCanvas || !skCtx || !skState) return;
-        try {
-          skState._preDotSnap = skCanvas.toDataURL('image/png');
-          skState._savedRedoOnStart = skState.redoStack.slice();
-        } catch (_) {
-          skState._preDotSnap = null;
-          skState._savedRedoOnStart = null;
-        }
-        skState.strokeStartTime = performance.now();
-        skState.strokePointCount = 1;
-        _skPushUndo();
-        window._skActive = true;
-        const x = cx * (SK_SIZE / RES);
-        const y = cy * (SK_SIZE / RES);
-        const pr = _skPressure(pressure, pointerType, 0);
-        skState.lastPt = { x, y };
-        skState.lastTime = performance.now();
-        skState.lastWidth = skState.subtool === 'pen' ? skState.size * 2.0 * (0.45 + pr * 0.85) : pr;
-        const rgb = _hexToRgb(skState.color);
-        _skDrawSegment({ x, y }, { x: x + 0.1, y: y + 0.1 }, skState.lastWidth, skState.lastWidth, rgb, skState.subtool);
-        if (state.symmetry) {
-          const mx = SK_SIZE - x;
-          _skDrawSegment({ x: mx, y }, { x: mx - 0.1, y: y + 0.1 }, skState.lastWidth, skState.lastWidth, rgb, skState.subtool);
-        }
-        skState.hasContent = true;
-        const cue = document.getElementById('empty-canvas-cue');
-        if (cue) cue.classList.add('opacity-0');
-      }
-
-      function moveSketchStroke(cx, cy, pressure, pointerType) {
-        if (!window._skActive || !skState.lastPt) return;
-        const x = cx * (SK_SIZE / RES);
-        const y = cy * (SK_SIZE / RES);
-        const now = performance.now();
-        const dt = Math.max(1, now - skState.lastTime);
-        const dist = Math.hypot(x - skState.lastPt.x, y - skState.lastPt.y);
-        if (dist < 0.8) return;
-        const speed = dist / dt;
-        const pr = _skPressure(pressure, pointerType, speed);
-        const wNext = skState.subtool === 'pen'
-          ? skState.size * 2.0 * (0.38 + pr * 0.88)
-          : pr;
-        const rgb = _hexToRgb(skState.color);
-        _skDrawSegment(skState.lastPt, { x, y }, skState.lastWidth, wNext, rgb, skState.subtool);
-        if (state.symmetry) {
-          _skDrawSegment(
-            { x: SK_SIZE - skState.lastPt.x, y: skState.lastPt.y },
-            { x: SK_SIZE - x, y },
-            skState.lastWidth, wNext, rgb, skState.subtool
-          );
-        }
-        skState.strokePointCount = (skState.strokePointCount || 0) + 1;
-        skState.lastPt = { x, y };
-        skState.lastWidth = wNext;
-        skState.lastTime = now;
-      }
-
-      function endSketchStroke() {
-        if (!window._skActive) return;
-        window._skActive = false;
-        skState.lastPt = null;
-        skState._preDotSnap = null;
-        skState._savedRedoOnStart = null;
-        _skSaveStorage();
-      }
-      function cancelSketchStrokeForGesture() {
-        if (!window._skActive) return;
-        const elapsed = performance.now() - (skState.strokeStartTime || 0);
-        const pts = skState.strokePointCount || 0;
-        const isAccidentalTap = (elapsed < 380 || pts <= 5);
-        window._skActive = false;
-        skState.lastPt = null;
-        if (isAccidentalTap && skState._preDotSnap) {
-          const snap = skState._preDotSnap;
-          const savedRedo = skState._savedRedoOnStart;
-          skState._preDotSnap = null;
-          skState._savedRedoOnStart = null;
-          if (skState.undoStack.length > 0) skState.undoStack.pop();
-          if (Array.isArray(savedRedo)) skState.redoStack = savedRedo;
-          _skRestoreSnap(snap);
-          if (typeof updateUndoButtons === 'function') updateUndoButtons();
-        } else {
-          skState._preDotSnap = null;
-          skState._savedRedoOnStart = null;
-          _skSaveStorage();
-        }
-      }
-      window.cancelSketchStrokeForGesture = cancelSketchStrokeForGesture;
-
-      function syncSketchLayerUI() {
-        if (typeof skState === 'undefined' || !skState) return;
-        const pill = document.getElementById('sketch-controls-pill');
-        const isSketch = state.tool === 'sketch';
-        if (pill) pill.classList.toggle('hidden', !isSketch);
-        if (skCanvas) {
-          skCanvas.style.display = skState.visible ? 'block' : 'none';
-          skCanvas.style.zIndex = skState.above ? '6' : '0';
-          // Auto-dim to user's Trace Opacity when sculpting underneath so 3D shading stays readable!
-          skCanvas.style.opacity = isSketch ? '1' : String(skState.refOpacity);
-          skCanvas.style.outline = 'none';
-          skCanvas.style.boxSizing = 'border-box';
-          skCanvas.style.border = (isSketch && state.canvasMode === 'infinite') ? '1px solid rgba(251,191,36,0.22)' : 'none';
-        }
-        document.querySelectorAll('.sk-tool-btn').forEach(b => {
-          const on = b.dataset.sktool === skState.subtool;
-          b.className = on
-            ? 'sk-tool-btn px-2 py-0.5 rounded-full text-[9px] font-semibold bg-[#d97757] text-white transition shrink-0'
-            : 'sk-tool-btn px-2 py-0.5 rounded-full text-[9px] font-medium text-gray-300 hover:text-white transition shrink-0';
-        });
-        const sz = document.getElementById('sk-size-slider');
-        const szv = document.getElementById('sk-size-val');
-        if (sz) sz.value = String(skState.size);
-        if (szv) szv.textContent = String(skState.size);
-        const op = document.getElementById('sk-opac-slider');
-        const opv = document.getElementById('sk-opac-val');
-        if (op) op.value = String(Math.round(skState.opacity * 100));
-        if (opv) opv.textContent = `${Math.round(skState.opacity * 100)}%`;
-        const posB = document.getElementById('sk-pos-btn');
-        if (posB) posB.textContent = skState.above ? 'Above' : 'Below';
-        const eyeB = document.getElementById('sk-eye-btn');
-        if (eyeB) {
-          eyeB.textContent = skState.visible ? 'Shown' : 'Hidden';
-          eyeB.className = skState.visible
-            ? 'px-2 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/25 text-emerald-100 border border-emerald-400/40 transition shrink-0'
-            : 'px-2 py-0.5 rounded-full text-[9px] font-medium bg-white/10 text-gray-300 border border-white/15 transition shrink-0';
-        }
-        document.querySelectorAll('.sk-col-btn').forEach(b => {
-          const active = b.dataset.skcol.toLowerCase() === skState.color.toLowerCase();
-          b.style.outline = active ? '2px solid #f59e0b' : 'none';
-          b.style.outlineOffset = '1px';
-        });
-        // Clean Sketch workspace: hide ALL 3D-only chrome while sketching, restore on any 3D tool!
-        const cOrb = document.getElementById('corner-light-orb');
-        if (cOrb) cOrb.style.display = isSketch ? 'none' : '';
-        document.querySelectorAll('.pro-vrail').forEach(r => { r.style.display = isSketch ? 'none' : ''; });
-        const sqP = document.getElementById('stack-quick-pill');
-        if (sqP && isSketch) sqP.classList.add('hidden');
-        const qC = document.getElementById('quick-chips');
-        if (qC && isSketch) qC.classList.add('hidden');
-        const cmP = document.getElementById('comic-controls-pill');
-        if (cmP && isSketch) cmP.classList.add('hidden');
-        const mtP = document.getElementById('mat-controls-pill');
-        if (mtP && isSketch) mtP.classList.add('hidden');
-        if (!isSketch) {
-          if (typeof syncComicUI === 'function') syncComicUI();
-          if (typeof syncMatControlsUI === 'function') syncMatControlsUI();
-        }
-        if (typeof updateUndoButtons === 'function') updateUndoButtons();
-        const cueTitle = document.querySelector('#empty-canvas-cue > div:nth-child(2)');
-        if (cueTitle) cueTitle.textContent = isSketch ? 'Sketch your idea' : 'Draw to sculpt clay';
-      }
-
-      document.querySelectorAll('.sk-tool-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          skState.subtool = btn.dataset.sktool;
-          // Nice sensible default sizes per instrument
-          if (skState.subtool === 'pencil') skState.size = 5;
-          else if (skState.subtool === 'charcoal') skState.size = 16;
-          else if (skState.subtool === 'pen') skState.size = 4;
-          else if (skState.subtool === 'eraser') skState.size = 20;
-          syncSketchLayerUI();
-        });
-      });
-      function syncSketchTransform() {
-        if (typeof skCanvas === 'undefined' || !skCanvas) return;
-        if (state.canvasMode === 'infinite' && !state.view3D && typeof getInfiniteCamera === 'function') {
-          const cam = getInfiniteCamera();
-          const span = Math.max(1e-3, cam.span);
-          skCanvas.style.left = `${(-cam.offX / span) * 100}%`;
-          skCanvas.style.top = `${(-cam.offY / span) * 100}%`;
-          skCanvas.style.width = `${(RES / span) * 100}%`;
-          skCanvas.style.height = `${(RES / span) * 100}%`;
-        } else {
-          skCanvas.style.left = '0%';
-          skCanvas.style.top = '0%';
-          skCanvas.style.width = '100%';
-          skCanvas.style.height = '100%';
-        }
-      }
-      window.syncSketchTransform = syncSketchTransform;
-
-      ['sk-size-slider', 'sk-opac-slider'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        ['pointerdown', 'touchstart'].forEach(ev => {
-          el.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
-        });
-      });
-      document.getElementById('sk-size-slider')?.addEventListener('input', (e) => {
-        e.stopPropagation();
-        skState.size = Math.max(1, Math.min(60, Number(e.target.value) || 1));
-        const v = document.getElementById('sk-size-val');
-        if (v) v.textContent = String(skState.size);
-      });
-      document.getElementById('sk-opac-slider')?.addEventListener('input', (e) => {
-        e.stopPropagation();
-        skState.opacity = clamp((Number(e.target.value) || 10) / 100, 0.1, 1.0);
-        const v = document.getElementById('sk-opac-val');
-        if (v) v.textContent = `${Math.round(skState.opacity * 100)}%`;
-      });
-      document.querySelectorAll('.sk-col-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          skState.color = btn.dataset.skcol;
-          syncSketchLayerUI();
-        });
-      });
-      document.getElementById('sk-pos-btn')?.addEventListener('click', () => {
-        skState.above = !skState.above;
-        syncSketchLayerUI();
-        showToast(skState.above ? 'Sketch floating Above clay' : 'Sketch tucked Below clay');
-      });
-      document.getElementById('sk-eye-btn')?.addEventListener('click', () => {
-        skState.visible = !skState.visible;
-        syncSketchLayerUI();
-      });
-      function sketchUndo() {
-        if (!skCtx || !skCanvas || skState.undoStack.length === 0) { showToast('Nothing to undo in Sketch'); return; }
-        try {
-          skState.redoStack.push(skCanvas.toDataURL('image/png'));
-          if (skState.redoStack.length > 30) skState.redoStack.shift();
-        } catch (_) {}
-        const snap = skState.undoStack.pop();
-        if (typeof updateUndoButtons === 'function') updateUndoButtons();
-        _skRestoreSnap(snap, () => showToast('Sketch Undo'));
-      }
-      function sketchRedo() {
-        if (!skCtx || !skCanvas || skState.redoStack.length === 0) { showToast('Nothing to redo in Sketch'); return; }
-        try {
-          skState.undoStack.push(skCanvas.toDataURL('image/png'));
-          if (skState.undoStack.length > 30) skState.undoStack.shift();
-        } catch (_) {}
-        const snap = skState.redoStack.pop();
-        if (typeof updateUndoButtons === 'function') updateUndoButtons();
-        _skRestoreSnap(snap, () => showToast('Sketch Redo'));
-      }
-      window.sketchUndo = sketchUndo;
-      window.sketchRedo = sketchRedo;
-      document.getElementById('sk-undo-btn')?.addEventListener('click', sketchUndo);
-      document.getElementById('sk-redo-btn')?.addEventListener('click', sketchRedo);
-
-      // Trace Opacity slider (persisted)
-      try {
-        const savedRefOp = parseFloat(localStorage.getItem('claycanvas_sketch_refopac_v1'));
-        if (!Number.isNaN(savedRefOp)) skState.refOpacity = clamp(savedRefOp, 0.1, 1.0);
-      } catch (_) {}
-      const refOpSl = document.getElementById('sk-refopac-slider');
-      const refOpVal = document.getElementById('sk-refopac-val');
-      if (refOpSl) {
-        refOpSl.value = String(Math.round(skState.refOpacity * 100));
-        if (refOpVal) refOpVal.textContent = `${Math.round(skState.refOpacity * 100)}%`;
-        ['pointerdown', 'touchstart'].forEach(ev => refOpSl.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
-        refOpSl.addEventListener('input', (e) => {
-          e.stopPropagation();
-          skState.refOpacity = clamp((Number(e.target.value) || 48) / 100, 0.1, 1.0);
-          if (refOpVal) refOpVal.textContent = `${Math.round(skState.refOpacity * 100)}%`;
-          try { localStorage.setItem('claycanvas_sketch_refopac_v1', String(skState.refOpacity)); } catch (_) {}
-          if (skCanvas && state.tool !== 'sketch') skCanvas.style.opacity = String(skState.refOpacity);
-        });
-      }
-      document.getElementById('sk-clear-btn')?.addEventListener('click', () => {
-        if (!skCtx) return;
-        _skPushUndo();
-        skCtx.clearRect(0, 0, SK_SIZE, SK_SIZE);
-        skState.hasContent = false;
-        _skSaveStorage();
-        if (typeof updateUndoButtons === 'function') updateUndoButtons();
-        showToast('Sketch layer cleared');
-      });
-
-      _skLoadStorage();
-      syncSketchLayerUI();
-      syncSketchTransform();
 
     })();
   
