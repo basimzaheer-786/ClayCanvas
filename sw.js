@@ -1,4 +1,4 @@
-const CACHE_NAME = 'claycanvas-pro-v7';
+const CACHE_NAME = 'claycanvas-pro-v17';
 const APP_ASSETS = [
   './',
   './index.html',
