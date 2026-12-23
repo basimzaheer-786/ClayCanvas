@@ -12,7 +12,15 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="apple-mobile-web-app-title" content="ClayCanvas" />
   <meta name="theme-color" content="#171412" />
-  <!-- ClayCanvas Pro HD — Clava17_pro (Error Boundary + Focus Exit Pill + .clay Share + Smart Undo + Haptics) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#151413" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#151413" />
+  <!-- ClayCanvas Pro HD — Clava19_universal (Clean Non-Overlapping Phone Landscape Layout + All Fixes) -->
   <title>ClayCanvas Pro HD (GPU Paint + 2D Contour) — 2.5D Sculpt &amp; Paint Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -1939,6 +1947,372 @@
       box-shadow:
         0 30px 70px -16px rgba(6, 4, 3, 0.78),
         0 0 0 1px rgba(244, 236, 224, 0.09) !important;
+    }
+
+    /* === CLAVA19 UNIVERSAL CROSS-PLATFORM HUD (Android, iOS, Tablet, iPad & PC) === */
+    /* Live CSS layout variables driven by syncUniversalLayout() */
+    :root {
+      --header-h: 48px;
+      --left-rail-w: 0px;
+      --inspector-w: 0px;
+      --vp-top-bar-h: 0px;
+      --vp-stack-pill-h: 0px;
+      --orb-top: 98px;
+    }
+
+    /* Reset legacy double-offset rules inside #viewport so every child measures from #viewport directly */
+    #viewport #lasso-context-bar,
+    #viewport #tube-context-bar,
+    #viewport #zsphere-context-bar,
+    #viewport #shape-gizmo-bar,
+    #viewport #ref-floating-bar,
+    #viewport #stack-quick-pill {
+      box-sizing: border-box !important;
+    }
+
+    /* Single-source-of-truth #corner-light-orb placement across ALL platforms (beats legacy !important) */
+    body #corner-light-orb,
+    #viewport.vp-has-lasso ~ #corner-light-orb,
+    #viewport:not(.vp-has-lasso) #corner-light-orb,
+    #viewport.vp-has-lasso #corner-light-orb {
+      position: fixed !important;
+      top: var(--orb-top, 98px) !important;
+      right: max(10px, calc(var(--inspector-w, 0px) + 12px), env(safe-area-inset-right, 10px)) !important;
+      z-index: 26 !important;
+      transition: top 140ms ease, right 140ms ease, opacity 150ms ease, transform 150ms ease !important;
+    }
+
+    /* Never hide #quick-chips behind #stack-quick-pill when no Lasso/Tube/ZSphere/Gizmo bar is active */
+    #viewport #quick-chips {
+      box-sizing: border-box !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #viewport #quick-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ---- A. PORTRAIT PHONES (Android & iOS, 320px–639px) ---- */
+    @media (max-width: 639px) and (orientation: portrait) {
+      #viewport #lasso-context-bar,
+      #viewport #tube-context-bar,
+      #viewport #zsphere-context-bar,
+      #viewport #shape-gizmo-bar {
+        left: 8px !important;
+        right: 8px !important;
+        top: 6px !important;
+        transform: none !important;
+        width: auto !important;
+        max-width: none !important;
+      }
+      #viewport #stack-quick-pill {
+        left: 50% !important;
+        top: 6px !important;
+        transform: translateX(-50%) !important;
+        max-width: calc(100% - 16px) !important;
+      }
+      #viewport #quick-chips {
+        left: 8px !important;
+        right: 8px !important;
+        transform: none !important;
+        width: auto !important;
+        max-width: none !important;
+        justify-content: flex-start !important;
+        top: calc(var(--vp-stack-pill-h, 0px) + 8px) !important;
+      }
+      #viewport.vp-has-lasso #quick-chips,
+      #viewport.vp-has-tube #quick-chips,
+      #viewport.vp-has-zsphere #quick-chips,
+      #viewport.vp-has-gizmo #quick-chips {
+        top: calc(var(--vp-top-bar-h, 96px) + 8px) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      #viewport.vp-has-lasso #stack-quick-pill,
+      #viewport.vp-has-tube #stack-quick-pill,
+      #viewport.vp-has-zsphere #stack-quick-pill,
+      #viewport.vp-has-gizmo #stack-quick-pill {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      body #corner-light-orb {
+        width: 44px !important;
+        height: 44px !important;
+      }
+      #viewport .pro-vrail {
+        left: max(6px, env(safe-area-inset-left, 6px)) !important;
+        top: 56% !important;
+        transform: translateY(-50%) !important;
+        z-index: 24 !important;
+      }
+    }
+
+    /* ---- B. LANDSCAPE PHONES (Android & iOS, height <= 560px) ---- */
+    @media (orientation: landscape) and (max-height: 560px) {
+      header {
+        height: 42px !important;
+        min-height: 42px !important;
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+        padding-left: max(10px, env(safe-area-inset-left, 10px)) !important;
+        padding-right: max(10px, env(safe-area-inset-right, 10px)) !important;
+      }
+
+      /* Left tool rail stays a NORMAL flex child inside #workspace-main — ALL 12 tools visible with ZERO clipping/scroll! */
+      #left-tool-rail {
+        position: relative !important;
+        top: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, 38px) !important;
+        align-content: start !important;
+        justify-items: center !important;
+        width: auto !important;
+        min-width: calc(88px + env(safe-area-inset-left, 0px)) !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        padding: 4px 5px 4px max(5px, env(safe-area-inset-left, 5px)) !important;
+        gap: 2px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        z-index: 30 !important;
+      }
+      #left-tool-rail > div.h-px {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        margin: 1px 0 !important;
+      }
+      #left-tool-rail > div.mt-auto {
+        grid-column: 1 / -1 !important;
+        margin-top: 3px !important;
+        padding-top: 1px !important;
+      }
+      #left-tool-rail .tool-btn {
+        width: 38px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        padding: 1px !important;
+        gap: 1px !important;
+      }
+      #left-tool-rail .tool-btn svg {
+        width: 13px !important;
+        height: 13px !important;
+      }
+      #left-tool-rail .tool-btn span {
+        font-size: 7.5px !important;
+        line-height: 1 !important;
+      }
+      #dock-color-swatch {
+        width: 26px !important;
+        height: 26px !important;
+      }
+
+      /* Vertical Size/Puff rail sits cleanly INSIDE #viewport's left edge (zero overlap with #left-tool-rail!) */
+      #viewport .pro-vrail {
+        position: absolute !important;
+        left: 8px !important;
+        top: 62% !important;
+        transform: translateY(-50%) !important;
+        padding: 5px 3px !important;
+        gap: 4px !important;
+        z-index: 24 !important;
+      }
+      #viewport .pro-vslider-wrap {
+        height: 58px !important;
+        width: 20px !important;
+      }
+      #viewport input[type="range"].pro-vslider {
+        width: 56px !important;
+      }
+
+      /* Hide desktop hover hint on compact landscape phones */
+      #canvas-hint {
+        display: none !important;
+      }
+
+      /* Top context bars span cleanly inside #viewport (already to the right of #left-tool-rail!) */
+      #viewport #lasso-context-bar,
+      #viewport #tube-context-bar,
+      #viewport #zsphere-context-bar,
+      #viewport #shape-gizmo-bar {
+        left: 8px !important;
+        right: 8px !important;
+        top: 5px !important;
+        transform: none !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 4px 8px !important;
+        gap: 4px !important;
+        z-index: 32 !important;
+      }
+      #viewport #lasso-context-bar > div {
+        padding-right: 8px !important;
+      }
+      #viewport #lasso-context-bar button,
+      #viewport #tube-context-bar button,
+      #viewport #zsphere-context-bar button,
+      #viewport #shape-gizmo-bar button,
+      #viewport #stack-quick-pill button,
+      #viewport #quick-chips button {
+        min-height: 26px !important;
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+        font-size: 9.5px !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      /* When NO context bar is active: #stack-quick-pill sits top-left, #quick-chips sits neatly BELOW it with right clearance for the orb! */
+      #viewport #stack-quick-pill {
+        left: 8px !important;
+        right: auto !important;
+        top: 5px !important;
+        transform: none !important;
+        max-width: calc(100% - 16px) !important;
+        padding: 2px !important;
+        z-index: 28 !important;
+      }
+      #viewport #quick-chips {
+        left: 8px !important;
+        right: 54px !important;
+        top: calc(var(--vp-stack-pill-h, 0px) + 6px) !important;
+        transform: none !important;
+        width: auto !important;
+        max-width: none !important;
+        justify-content: flex-end !important;
+        gap: 4px !important;
+        z-index: 25 !important;
+      }
+      #viewport.vp-has-lasso #stack-quick-pill,
+      #viewport.vp-has-tube #stack-quick-pill,
+      #viewport.vp-has-zsphere #stack-quick-pill,
+      #viewport.vp-has-gizmo #stack-quick-pill {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      #viewport.vp-has-lasso #quick-chips,
+      #viewport.vp-has-tube #quick-chips,
+      #viewport.vp-has-zsphere #quick-chips,
+      #viewport.vp-has-gizmo #quick-chips {
+        top: calc(var(--vp-top-bar-h, 74px) + 5px) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+
+      /* Compact Light Orb strictly reserved at right edge — NEVER touches Hide/Pose! */
+      body #corner-light-orb {
+        width: 38px !important;
+        height: 38px !important;
+        right: max(8px, calc(var(--inspector-w, 0px) + 8px), env(safe-area-inset-right, 8px)) !important;
+      }
+
+      /* Compact single-line bottom zoom bar */
+      #viewport #bottom-hud-stack {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        bottom: max(4px, env(safe-area-inset-bottom, 4px)) !important;
+        max-width: calc(100% - 16px) !important;
+        gap: 3px !important;
+      }
+      #viewport #canvas-zoom-bar {
+        flex-direction: row !important;
+        padding: 2px 8px !important;
+        gap: 6px !important;
+      }
+    }
+
+    /* ---- C. TABLETS & iPADS (640px–1199px, height > 560px) ---- */
+    @media (min-width: 640px) and (max-width: 1199px) and (min-height: 561px) {
+      #viewport .pro-vrail {
+        position: absolute !important;
+        left: 10px !important;
+        top: 54% !important;
+        transform: translateY(-50%) !important;
+      }
+      #viewport #lasso-context-bar,
+      #viewport #tube-context-bar,
+      #viewport #zsphere-context-bar,
+      #viewport #shape-gizmo-bar {
+        left: 10px !important;
+        right: 10px !important;
+        top: 8px !important;
+        transform: none !important;
+        width: auto !important;
+        max-width: none !important;
+      }
+      #viewport #stack-quick-pill {
+        left: 10px !important;
+        top: 8px !important;
+        transform: none !important;
+        max-width: calc(100% - 20px) !important;
+      }
+      #viewport #quick-chips {
+        left: 10px !important;
+        right: 10px !important;
+        top: calc(var(--vp-stack-pill-h, 0px) + 10px) !important;
+        transform: none !important;
+        width: auto !important;
+        max-width: none !important;
+        justify-content: flex-end !important;
+      }
+      #viewport.vp-has-lasso #quick-chips,
+      #viewport.vp-has-tube #quick-chips,
+      #viewport.vp-has-zsphere #quick-chips,
+      #viewport.vp-has-gizmo #quick-chips {
+        top: calc(var(--vp-top-bar-h, 88px) + 8px) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      #viewport.vp-has-lasso #stack-quick-pill,
+      #viewport.vp-has-tube #stack-quick-pill,
+      #viewport.vp-has-zsphere #stack-quick-pill,
+      #viewport.vp-has-gizmo #stack-quick-pill {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      body #corner-light-orb {
+        width: 48px !important;
+        height: 48px !important;
+      }
+    }
+
+    /* ---- D. DESKTOP / PC (1200px+ wide) ---- */
+    @media (min-width: 1200px) and (min-height: 561px) {
+      #viewport .pro-vrail {
+        position: absolute !important;
+        left: 12px !important;
+        top: 52% !important;
+        transform: translateY(-50%) !important;
+      }
+      #viewport #quick-chips {
+        left: auto !important;
+        right: 12px !important;
+        top: 10px !important;
+        transform: none !important;
+        max-width: calc(100% - 280px) !important;
+      }
+      #viewport.vp-has-lasso #quick-chips,
+      #viewport.vp-has-tube #quick-chips,
+      #viewport.vp-has-zsphere #quick-chips,
+      #viewport.vp-has-gizmo #quick-chips {
+        top: calc(var(--vp-top-bar-h, 86px) + 10px) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      #viewport #stack-quick-pill {
+        left: 12px !important;
+        top: 10px !important;
+        transform: none !important;
+        max-width: 420px !important;
+      }
+      #viewport.vp-has-lasso #stack-quick-pill,
+      #viewport.vp-has-tube #stack-quick-pill,
+      #viewport.vp-has-zsphere #stack-quick-pill,
+      #viewport.vp-has-gizmo #stack-quick-pill {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
     }
   </style>
 </head>
@@ -9151,13 +9525,83 @@
             vp.classList.toggle('vp-has-tube', hasTube);
             vp.classList.toggle('vp-has-zsphere', hasZ);
             vp.classList.toggle('vp-has-gizmo', hasGiz);
-            if (hasLasso && lassoBar) {
-              const vpRect = vp.getBoundingClientRect();
-              const barRect = lassoBar.getBoundingClientRect();
-              const bottomPx = Math.max(0, Math.ceil(barRect.bottom - vpRect.top));
-              vp.style.setProperty('--vp-top-bar-h', `${bottomPx}px`);
+            const root = document.documentElement;
+            const vpRect = vp.getBoundingClientRect();
+            const hdr = document.querySelector('header');
+            const hdrH = hdr ? Math.ceil(hdr.getBoundingClientRect().bottom) : 48;
+            root.style.setProperty('--header-h', hdrH + 'px');
+
+            const stackPill = document.getElementById('stack-quick-pill');
+            const qChips = document.getElementById('quick-chips');
+            const orb = document.getElementById('corner-light-orb');
+            const hasAnyCtx = hasLasso || hasTube || hasZ || hasGiz;
+            const hasStack = !!(stackPill && !stackPill.classList.contains('hidden'));
+            vp.classList.toggle('vp-has-stack-pill', hasStack);
+
+            // Live active context bar bottom inside #viewport
+            const activeCtx = hasLasso ? lassoBar : (hasTube ? tubeBar : (hasZ ? zBar : (hasGiz ? gizBar : null)));
+            let topBarH = 0;
+            if (activeCtx) {
+              const barRect = activeCtx.getBoundingClientRect();
+              topBarH = Math.max(0, Math.ceil(barRect.bottom - vpRect.top));
+              vp.style.setProperty('--vp-top-bar-h', `${topBarH}px`);
+              root.style.setProperty('--vp-top-bar-h', `${topBarH}px`);
             } else {
               vp.style.removeProperty('--vp-top-bar-h');
+              root.style.setProperty('--vp-top-bar-h', '0px');
+            }
+
+            // Live #stack-quick-pill bottom inside #viewport (when no context bar is open)
+            let stackH = 0;
+            if (!hasAnyCtx && hasStack) {
+              const sr = stackPill.getBoundingClientRect();
+              if (sr.height > 0) {
+                stackH = Math.max(0, Math.ceil(sr.bottom - vpRect.top));
+              }
+            }
+            root.style.setProperty('--vp-stack-pill-h', `${stackH}px`);
+
+            // Live left tool rail right edge
+            const rail = document.getElementById('left-tool-rail');
+            if (rail) {
+              const rr = rail.getBoundingClientRect();
+              if (rr.width > 0) {
+                root.style.setProperty('--left-rail-w', `${Math.ceil(rr.right)}px`);
+              } else {
+                root.style.setProperty('--left-rail-w', '0px');
+              }
+            }
+
+            // Live docked inspector width (desktop >= 1024px)
+            const inspEl = document.getElementById('inspector-panel');
+            let inspW = 0;
+            if (inspEl && window.innerWidth >= 1024 && !inspEl.classList.contains('translate-x-full') && getComputedStyle(inspEl).position !== 'fixed') {
+              const ir = inspEl.getBoundingClientRect();
+              if (ir.width > 0 && ir.left < window.innerWidth) {
+                inspW = Math.ceil(window.innerWidth - ir.left);
+              }
+            }
+            root.style.setProperty('--inspector-w', `${inspW}px`);
+
+            // Exact non-overlapping top coordinate for #corner-light-orb across ALL platforms
+            const isPhoneLandscape = window.matchMedia('(orientation: landscape) and (max-height: 560px)').matches;
+            let orbTop = hdrH + 54;
+            if (isPhoneLandscape) {
+              if (hasAnyCtx && topBarH > 0) {
+                orbTop = Math.ceil(vpRect.top + topBarH + 4);
+              } else if (hasStack && stackH > 0) {
+                orbTop = Math.ceil(vpRect.top + stackH + 4);
+              } else {
+                orbTop = Math.ceil(vpRect.top + 6);
+              }
+            } else if (qChips && getComputedStyle(qChips).opacity !== '0') {
+              const qr = qChips.getBoundingClientRect();
+              orbTop = Math.ceil(Math.max(hdrH + 10, qr.bottom + 8));
+            } else if (hasAnyCtx && topBarH > 0) {
+              orbTop = Math.ceil(vpRect.top + topBarH + 10);
+            }
+            if (orb) {
+              root.style.setProperty('--orb-top', `${orbTop}px`);
             }
           }
           const insp = document.getElementById('inspector-panel');
@@ -9169,7 +9613,7 @@
         };
         if (typeof MutationObserver !== 'undefined') {
           const obs = new MutationObserver(syncClasses);
-          ['lasso-context-bar', 'tube-context-bar', 'zsphere-context-bar', 'shape-gizmo-bar', 'inspector-panel'].forEach(id => {
+          ['lasso-context-bar', 'tube-context-bar', 'zsphere-context-bar', 'shape-gizmo-bar', 'stack-quick-pill', 'inspector-panel'].forEach(id => {
             const node = document.getElementById(id);
             if (node) obs.observe(node, { attributes: true, attributeFilter: ['class'] });
           });
@@ -9178,6 +9622,23 @@
           const ro = new ResizeObserver(syncClasses);
           const lb = document.getElementById('lasso-context-bar');
           if (lb) ro.observe(lb);
+          ['tube-context-bar', 'zsphere-context-bar', 'shape-gizmo-bar', 'stack-quick-pill', 'quick-chips', 'inspector-panel'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) ro.observe(el);
+          });
+          const hdrObs = document.querySelector('header');
+          if (hdrObs) ro.observe(hdrObs);
+          window.addEventListener('orientationchange', () => {
+            const rail = document.getElementById('left-tool-rail');
+            if (rail) rail.scrollTop = 0;
+            setTimeout(syncClasses, 60);
+            setTimeout(syncClasses, 240);
+          });
+          if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', () => requestAnimationFrame(syncClasses));
+          }
+          const railObs = document.getElementById('left-tool-rail');
+          if (railObs) ro.observe(railObs);
         }
         window.addEventListener('resize', syncClasses);
         syncClasses();
