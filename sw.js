@@ -1,4 +1,4 @@
-const CACHE_NAME = 'claycanvas-pro-v19';
+const CACHE_NAME = 'claycanvas-pro-v20';
 const APP_SHELL = [
   './',
   './index.html',

@@ -20,6 +20,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#151413" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#151413" />
   <!-- ClayCanvas Pro HD — Clava19_universal (Clean Non-Overlapping Phone Landscape Layout + All Fixes) -->
   <title>ClayCanvas Pro HD (GPU Paint + 2D Contour) — 2.5D Sculpt &amp; Paint Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -1949,7 +1953,7 @@
         0 0 0 1px rgba(244, 236, 224, 0.09) !important;
     }
 
-    /* === CLAVA19 UNIVERSAL CROSS-PLATFORM HUD (Android, iOS, Tablet, iPad & PC) === */
+    /* === CLAVA20 UNIVERSAL CROSS-PLATFORM HUD (Android, iOS, Tablet, iPad & PC) === */
     /* Live CSS layout variables driven by syncUniversalLayout() */
     :root {
       --header-h: 48px;
@@ -2064,6 +2068,9 @@
         top: auto !important;
         bottom: auto !important;
         left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        margin: 0 !important;
         display: grid !important;
         grid-template-columns: repeat(2, 38px) !important;
         align-content: start !important;
@@ -2137,7 +2144,7 @@
       #viewport #zsphere-context-bar,
       #viewport #shape-gizmo-bar {
         left: 8px !important;
-        right: 8px !important;
+        right: max(8px, env(safe-area-inset-right, 8px)) !important;
         top: 5px !important;
         transform: none !important;
         width: auto !important;
@@ -2175,7 +2182,7 @@
       }
       #viewport #quick-chips {
         left: 8px !important;
-        right: 54px !important;
+        right: calc(max(8px, env(safe-area-inset-right, 8px)) + 50px) !important;
         top: calc(var(--vp-stack-pill-h, 0px) + 6px) !important;
         transform: none !important;
         width: auto !important;
@@ -9628,6 +9635,8 @@
           });
           const hdrObs = document.querySelector('header');
           if (hdrObs) ro.observe(hdrObs);
+          const _initRail = document.getElementById('left-tool-rail');
+          if (_initRail) _initRail.scrollTop = 0;
           window.addEventListener('orientationchange', () => {
             const rail = document.getElementById('left-tool-rail');
             if (rail) rail.scrollTop = 0;
