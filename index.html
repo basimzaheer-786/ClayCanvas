@@ -7032,13 +7032,61 @@
                   }
                 }
                 if (fTouch.length > 0) {
-                  const fadeAlphaMul = 0.85 * sStrength;
-                  for (let k = 0; k < fTouch.length; k++) {
-                    const idx = fTouch[k];
-                    const f = fCov[idx];
-                    fCov[idx] = 0;
-                    // Pure Lost-Edge alpha dissolve: ZERO height dent, ZERO glowing crease ring!
-                    layerFadeAlpha[idx] = Math.max(0, layerFadeAlpha[idx] * (1 - f * fadeAlphaMul));
+                  if (layer._isSplitPass && !layer._isBehindPass) {
+                    const fadeAlphaMul = 0.85 * sStrength;
+                    for (let k = 0; k < fTouch.length; k++) {
+                      const idx = fTouch[k];
+                      const f = fCov[idx];
+                      fCov[idx] = 0;
+                      // Split piece Lost-Edge alpha dissolve into the clay underneath
+                      layerFadeAlpha[idx] = Math.max(0, layerFadeAlpha[idx] * (1 - f * fadeAlphaMul));
+                    }
+                  } else {
+                    // Melt / Base pass: NEVER punch a transparent hole to the dark stage!
+                    // Instead, softly melt ridge height, AO & color into surrounding clay for a seamless lost edge.
+                    if (!window._smH || window._smH.length !== TOTAL) {
+                      window._smH = new Float32Array(TOTAL);
+                      window._smR = new Float32Array(TOTAL);
+                      window._smG = new Float32Array(TOTAL);
+                      window._smB = new Float32Array(TOTAL);
+                    }
+                    const mH = window._smH, mR = window._smR, mG = window._smG, mB = window._smB;
+                    const _res2 = RES + RES;
+                    for (let k = 0; k < fTouch.length; k++) {
+                      const idx = fTouch[k];
+                      const px = idx % RES;
+                      const py = (idx / RES) | 0;
+                      if (px < 2 || px >= RES - 2 || py < 2 || py >= RES - 2) {
+                        mH[idx] = layerH[idx]; mR[idx] = layerR[idx]; mG[idx] = layerG[idx]; mB[idx] = layerB[idx];
+                        continue;
+                      }
+                      let hSum = layerH[idx], rSum = layerR[idx], gSum = layerG[idx], bSum = layerB[idx], wSum = 1.0;
+                      let nIdx, nh;
+                      nIdx = idx - 2; nh = layerH[nIdx]; if (nh > 0.002) { hSum += nh; rSum += layerR[nIdx]; gSum += layerG[nIdx]; bSum += layerB[nIdx]; wSum += 1.0; }
+                      nIdx = idx + 2; nh = layerH[nIdx]; if (nh > 0.002) { hSum += nh; rSum += layerR[nIdx]; gSum += layerG[nIdx]; bSum += layerB[nIdx]; wSum += 1.0; }
+                      nIdx = idx - _res2; nh = layerH[nIdx]; if (nh > 0.002) { hSum += nh; rSum += layerR[nIdx]; gSum += layerG[nIdx]; bSum += layerB[nIdx]; wSum += 1.0; }
+                      nIdx = idx + _res2; nh = layerH[nIdx]; if (nh > 0.002) { hSum += nh; rSum += layerR[nIdx]; gSum += layerG[nIdx]; bSum += layerB[nIdx]; wSum += 1.0; }
+                      nIdx = idx - RES - 1; nh = layerH[nIdx]; if (nh > 0.002) { hSum += nh * 0.7; rSum += layerR[nIdx] * 0.7; gSum += layerG[nIdx] * 0.7; bSum += layerB[nIdx] * 0.7; wSum += 0.7; }
+                      nIdx = idx - RES + 1; nh = layerH[nIdx]; if (nh > 0.002) { hSum += nh * 0.7; rSum += layerR[nIdx] * 0.7; gSum += layerG[nIdx] * 0.7; bSum += layerB[nIdx] * 0.7; wSum += 0.7; }
+                      nIdx = idx + RES - 1; nh = layerH[nIdx]; if (nh > 0.002) { hSum += nh * 0.7; rSum += layerR[nIdx] * 0.7; gSum += layerG[nIdx] * 0.7; bSum += layerB[nIdx] * 0.7; wSum += 0.7; }
+                      nIdx = idx + RES + 1; nh = layerH[nIdx]; if (nh > 0.002) { hSum += nh * 0.7; rSum += layerR[nIdx] * 0.7; gSum += layerG[nIdx] * 0.7; bSum += layerB[nIdx] * 0.7; wSum += 0.7; }
+                      const invW = 1 / wSum;
+                      mH[idx] = hSum * invW; mR[idx] = rSum * invW; mG[idx] = gSum * invW; mB[idx] = bSum * invW;
+                    }
+                    const hMix = 0.88 * sStrength;
+                    const cMix = 0.55 * sStrength;
+                    for (let k = 0; k < fTouch.length; k++) {
+                      const idx = fTouch[k];
+                      const f = fCov[idx];
+                      fCov[idx] = 0;
+                      const wh = f * hMix;
+                      const wc = f * cMix;
+                      layerH[idx] = layerH[idx] * (1 - wh) + mH[idx] * wh;
+                      layerR[idx] = layerR[idx] * (1 - wc) + mR[idx] * wc;
+                      layerG[idx] = layerG[idx] * (1 - wc) + mG[idx] * wc;
+                      layerB[idx] = layerB[idx] * (1 - wc) + mB[idx] * wc;
+                      layerAO[idx] *= (1 - f * 0.75 * sStrength);
+                    }
                   }
                 }
               } else {
@@ -8963,7 +9011,8 @@
                 const solidN = (hL > 0.002 ? 1 : 0) + (hR > 0.002 ? 1 : 0) + (hU > 0.002 ? 1 : 0) + (hD > 0.002 ? 1 : 0);
                 if (solidN < 4) edgeAA = solidN <= 1 ? 0.34 : (solidN === 2 ? 0.62 : 0.84);
               }
-              let alpha = clamp(hC * 16.0, 0, 1) * edgeAA * opacity * layerFadeAlpha[idx];
+              const _effFade = (layer._isSplitPass && !layer._isBehindPass && finalRGB[idx * 4 + 3] > 20) ? layerFadeAlpha[idx] : 1.0;
+              let alpha = clamp(hC * 16.0, 0, 1) * edgeAA * opacity * _effFade;
               if (layer.clipped && hasAnyClipped) {
                 const cm = clipMask[idx];
                 if (cm <= 0.004) continue;
